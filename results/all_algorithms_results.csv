@@ -1,0 +1,11 @@
+Graph,Vertices,Edges,FF max flow,Scaling FF max flow,Preflow-Push max flow,All agree,FF time (ms),Scaling FF time (ms),Preflow-Push time (ms)
+Bipartite/g1.txt,32,230,150,150,150,yes,0.81,0.64,0.76
+Bipartite/g2.txt,72,640,898,898,898,yes,5.55,3.0,58.42
+Bipartite/output.txt,82,996,18471,18471,18471,yes,12.16,8.48,124.25
+FixedDegree/20v-3out-4min-355max.txt,22,66,368,368,368,yes,0.24,0.29,2.79
+FixedDegree/100v-5out-25min-200max.txt,102,510,517,517,517,yes,10.93,2.14,90.12
+Mesh/smallMesh.txt,14,31,6,6,6,yes,0.09,0.08,0.13
+Mesh/mediumMesh.txt,202,570,39,39,39,yes,7.5,4.0,74.43
+Mesh/mesh40.txt,1602,4760,1263,1263,1263,yes,2194.19,232.53,7139.84
+Random/n10-m10-cmin5-cmax10-f30.txt,11,46,25,25,25,yes,0.13,0.11,0.15
+Random/n100-m100-cmin10-cmax20-f949.txt,101,6844,949,949,949,yes,29.45,20.27,374.82
