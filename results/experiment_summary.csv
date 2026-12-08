@@ -1,0 +1,55 @@
+parameter_value,algorithm,mean,std,count,experiment
+10.0,Capacity Scaling,0.04984777705329984,0.018537448277034504,3,Effect of random graph size
+10.0,Ford-Fulkerson,0.06313889073984073,0.03126165025919594,3,Effect of random graph size
+10.0,Preflow-Push,0.1721800000975943,0.06765382579486591,3,Effect of random graph size
+50.0,Capacity Scaling,0.7412000012765122,0.15282767840569894,3,Effect of random graph size
+50.0,Ford-Fulkerson,1.8117077774756278,0.046362151307567406,3,Effect of random graph size
+50.0,Preflow-Push,8.542612222178528,6.910621842189674,3,Effect of random graph size
+100.0,Capacity Scaling,2.740892223341183,0.8111694010282888,3,Effect of random graph size
+100.0,Ford-Fulkerson,9.152833334196151,4.8153689911722815,3,Effect of random graph size
+100.0,Preflow-Push,51.41175333087126,43.13476107637393,3,Effect of random graph size
+250.0,Capacity Scaling,22.771272222032874,4.585404484785654,3,Effect of random graph size
+250.0,Ford-Fulkerson,156.4490633337603,12.136619861538538,3,Effect of random graph size
+250.0,Preflow-Push,594.9507977771444,509.06774810980386,3,Effect of random graph size
+0.05,Capacity Scaling,1.2692011113459658,0.4061827385626906,3,Effect of random graph density
+0.05,Ford-Fulkerson,3.8391855538874453,4.714167272384518,3,Effect of random graph density
+0.05,Preflow-Push,35.69151000022733,29.53053343639936,3,Effect of random graph density
+0.1,Capacity Scaling,2.740892223341183,0.8111694010282888,3,Effect of random graph density
+0.1,Ford-Fulkerson,9.152833334196151,4.8153689911722815,3,Effect of random graph density
+0.1,Preflow-Push,51.41175333087126,43.13476107637393,3,Effect of random graph density
+0.25,Capacity Scaling,7.862348888819624,1.2036410502393153,3,Effect of random graph density
+0.25,Ford-Fulkerson,12.755851110624562,5.2707067193015265,3,Effect of random graph density
+0.25,Preflow-Push,128.17085555644653,1.81046007042198,3,Effect of random graph density
+0.5,Capacity Scaling,17.426930000268232,1.7104009172369579,3,Effect of random graph density
+0.5,Ford-Fulkerson,23.077823333248187,2.5671033954973224,3,Effect of random graph density
+0.5,Preflow-Push,70.46603222196508,113.41515409180089,3,Effect of random graph density
+10.0,Capacity Scaling,1.9016100003177094,0.22924121291398944,3,Effect of edge capacity
+10.0,Ford-Fulkerson,3.6175411116952696,0.8641471821030251,3,Effect of edge capacity
+10.0,Preflow-Push,50.14538444229402,41.77374006279368,3,Effect of edge capacity
+100.0,Capacity Scaling,2.740892223341183,0.8111694010282888,3,Effect of edge capacity
+100.0,Ford-Fulkerson,9.152833334196151,4.8153689911722815,3,Effect of edge capacity
+100.0,Preflow-Push,51.41175333087126,43.13476107637393,3,Effect of edge capacity
+1000.0,Capacity Scaling,3.0306433337197327,0.06474513238262536,3,Effect of edge capacity
+1000.0,Ford-Fulkerson,10.341085553065769,0.36818248431641726,3,Effect of edge capacity
+1000.0,Preflow-Push,60.72193333012465,51.138170426237515,3,Effect of edge capacity
+10000.0,Capacity Scaling,3.7262899998394357,0.5257924519949996,3,Effect of edge capacity
+10000.0,Ford-Fulkerson,15.619299999929757,4.3684104585725585,3,Effect of edge capacity
+10000.0,Preflow-Push,61.20729333391258,51.012239253182955,3,Effect of edge capacity
+5.0,Capacity Scaling,0.19086666741511885,0.024034332623646085,3,Mesh graph comparison
+5.0,Ford-Fulkerson,0.17702555697825217,0.036851973370423986,3,Mesh graph comparison
+5.0,Preflow-Push,1.543796667829156,0.347319012770544,3,Mesh graph comparison
+10.0,Capacity Scaling,0.9411499994004973,0.1817418640761,3,Mesh graph comparison
+10.0,Ford-Fulkerson,0.8530266676744861,0.40681305069552565,3,Mesh graph comparison
+10.0,Preflow-Push,10.550594445602554,3.9759699809356324,3,Mesh graph comparison
+20.0,Capacity Scaling,10.440875556539847,2.35850244412974,3,Mesh graph comparison
+20.0,Ford-Fulkerson,13.02970111201931,1.2722779628458314,3,Mesh graph comparison
+20.0,Preflow-Push,190.62579444499636,60.115191136359925,3,Mesh graph comparison
+10.0,Capacity Scaling,0.12126000041866464,0.012737363910223374,3,Bipartite graph comparison
+10.0,Ford-Fulkerson,0.13658555463836006,0.013620927405605705,3,Bipartite graph comparison
+10.0,Preflow-Push,0.182368887665992,0.09705489097397638,3,Bipartite graph comparison
+25.0,Capacity Scaling,1.3953488882786285,0.13565641450477997,3,Bipartite graph comparison
+25.0,Ford-Fulkerson,2.736734444948121,0.6343491768547862,3,Bipartite graph comparison
+25.0,Preflow-Push,5.7992733329431045,4.36312637959307,3,Bipartite graph comparison
+50.0,Capacity Scaling,6.103312222532825,0.5553320616334841,3,Bipartite graph comparison
+50.0,Ford-Fulkerson,45.10138999935913,5.350816519445852,3,Bipartite graph comparison
+50.0,Preflow-Push,1.8227299972851243,0.07608016639159033,3,Bipartite graph comparison
