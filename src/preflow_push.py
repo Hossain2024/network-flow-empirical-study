@@ -27,12 +27,10 @@ Usage from the command line (run from the repo root):
 import sys
 import time
 from collections import deque
-
 from graph_loader import load_graph
 
-
+# Copy the capacity graph and add zero-capacity reverse edges
 def build_residual_graph(graph):
-    """Copy the capacity graph and add zero-capacity reverse edges."""
     residual = {vertex: dict(neighbors) for vertex, neighbors in graph.items()}
     for tail, neighbors in graph.items():
         for head in neighbors:
@@ -40,9 +38,7 @@ def build_residual_graph(graph):
             residual[head].setdefault(tail, 0)
     return residual
 
-
-def preflow_push(graph, s="s", t="t", return_residual=False):
-    """Compute the maximum ``s``-to-``t`` flow using FIFO preflow-push.
+ """Compute the maximum ``s``-to-``t`` flow using FIFO preflow-push.
 
     Args:
         graph: Capacity adjacency map, ``graph[u][v] = capacity``.
@@ -53,6 +49,8 @@ def preflow_push(graph, s="s", t="t", return_residual=False):
     Returns:
         The maximum flow value, or ``(value, residual)`` when requested.
     """
+def preflow_push(graph, s="s", t="t", return_residual=False):
+ 
     if s == t:
         raise ValueError("source and sink must be different vertices")
 
@@ -73,7 +71,7 @@ def preflow_push(graph, s="s", t="t", return_residual=False):
             active.append(vertex)
             in_queue.add(vertex)
 
-    # Saturate all source edges to create the initial preflow.
+    # Saturates all source edges to create the initial preflow
     for head in list(residual[s]):
         amount = residual[s][head]
         if amount > 0:
@@ -120,9 +118,9 @@ def preflow_push(graph, s="s", t="t", return_residual=False):
     flow_value = excess[t]
     return (flow_value, residual) if return_residual else flow_value
 
-
+# Load a graph file from the command line and print its max flow - main entry into program
 def main():
-    """Load a graph file from the command line and print its max flow."""
+
     if len(sys.argv) != 2:
         print("Usage: python3 preflow_push.py path/to/graph.txt")
         sys.exit(1)
