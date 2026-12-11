@@ -107,7 +107,22 @@ def collect_graph_files():
 
 
 def benchmark_algorithms(graph, repetitions):
-    """Benchmark all algorithms using rotating execution order."""
+    """Benchmark all algorithms using rotating execution order.
+
+    Args:
+        graph: Directed flow network represented as an
+        adjacency dictionary.
+        repetitions: Number of timed executions per algorithm.
+
+    Returns:
+        A dictionary containing maximum-flow values, mean,
+        median, minimum, maximum, sample standard deviation,
+        and individual runtime measurements for each algorithm.
+
+    Each algorithm receives one untimed warm-up execution.
+    Execution order rotates to reduce systematic timing bias.
+    All measured runtimes are expressed in milliseconds.
+    """
 
     if repetitions < 1:
         raise ValueError("At least one repetition is required.")
@@ -196,7 +211,22 @@ def benchmark_algorithms(graph, repetitions):
 
 
 def calculate_min_cut(graph, residual, source="s", sink="t"):
-    """Calculate the capacity of the cut induced by residual reachability."""
+    """Calculate the cut capacity using residual reachability.
+
+    Args:
+        graph: Original directed network.
+        residual: Final residual graph.
+        source: Source vertex.
+        sink: Sink vertex.
+
+    Returns:
+        Total original edge capacity crossing from the
+        reachable vertex set to the unreachable vertex set.
+
+    Raises:
+        RuntimeError: If the sink remains reachable from
+        the source in the residual graph.
+    """
 
     reachable = {source}
     stack = [source]
@@ -249,6 +279,17 @@ def validate_flow(graph, residual, flow_value, s="s", t="t"):
         3. Capacity constraints.
         4. Flow conservation at intermediate vertices.
         5. Source and sink flow balances.
+
+    Args:
+        graph: Original directed network.
+        residual: Residual graph produced by the algorithm.
+        flow_value: Reported maximum-flow value.
+        s: Source vertex.
+        t: Sink vertex.
+
+    Returns:
+        True if all flow feasibility checks pass;
+        otherwise, False.
     """
 
     vertices = set(graph) | set(residual)

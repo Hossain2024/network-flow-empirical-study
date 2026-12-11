@@ -6,6 +6,17 @@ Checks:
     3. Max-flow min-cut theorem.
     4. Agreement with regular Ford-Fulkerson.
 
+
+Testing Methodology:
+    Reuses the supplied sample graphs and shared flow
+    verification helpers from test_sample_graphs.py.
+
+    Seven graphs are tested against known expected flow
+    values. All nine graphs are tested for flow feasibility,
+    minimum-cut equality, and agreement with regular
+    Ford-Fulkerson.
+
+    This produces 34 parametrized automated test cases.   
 Run from the project root:
     python -m pytest tests/test_scaling_ford_fulkerson.py -v
 """
@@ -31,7 +42,15 @@ ALL_GRAPHS = [g[0] for g in SAMPLE_GRAPHS] + UNLABELED_GRAPHS
 
 
 def run(filename):
-    """Load a graph and execute Scaling Ford-Fulkerson."""
+    """Load a graph and execute Scaling Ford-Fulkerson.
+
+    Args:
+        filename: Relative path to a supplied sample graph.
+
+    Returns:
+        A tuple containing the original graph, maximum-flow
+        value, and final residual graph for correctness testing.
+    """
 
     graph = load_graph(os.path.join(SAMPLES, filename))
 

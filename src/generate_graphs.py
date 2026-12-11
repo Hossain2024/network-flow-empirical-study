@@ -1,5 +1,4 @@
 """Generate input graphs for the network flow empirical study.
-
 The generated graphs use the following format:
     source_vertex destination_vertex capacity
 
@@ -12,13 +11,11 @@ Run from the project root:
 import random
 from pathlib import Path
 
-
-# Directory where generated graphs will be stored.
+#directory where generated graphs will be stored
 OUTPUT_DIR = (
     Path(__file__).resolve().parent.parent
     / "generated_graphs"
 )
-
 
 def generate_random_graph(
     n, p, min_capacity, max_capacity, seed
@@ -44,11 +41,15 @@ def generate_random_graph(
     if not 1 <= min_capacity <= max_capacity:
         raise ValueError("Invalid capacity range.")
 
-    # Separate random generators for topology and capacities.
+    #use independent random generators for topology and capacities
+    #this preserves graph structure when only the capacity
+    #range changes for fixed vertex count, probability, and seed
+    #it allows capacity experiment to isolate capacity effects
+    #without changing underlying network topology
     topology_rng = random.Random(seed)
     capacity_rng = random.Random(seed + 1)
 
-    # Create the source, intermediate vertices, and sink.
+    #create the source, intermediate vertices, and sink
     vertices = (
         ["s"]
         + [f"v{i}" for i in range(1, n - 1)]
@@ -57,36 +58,35 @@ def generate_random_graph(
 
     edge_pairs = set()
 
-    # Guarantee at least one path from source to sink.
-    # This also ensures that every vertex appears in the file.
+    #guarantee at least one path from source to sink
+    #this also ensures that every vertex appears in  file
     for i in range(len(vertices) - 1):
         u = vertices[i]
         v = vertices[i + 1]
 
         edge_pairs.add((u, v))
 
-    # Generate additional directed edges.
+    #generate extra directed edges
     for u in vertices:
         for v in vertices:
 
-            # Exclude self-loops.
+            #exclude self loops
             if u == v:
                 continue
 
-            # Exclude edges entering the source
-            # or leaving the sink.
+            #exclude edges entering source or leaving sink
             if v == "s" or u == "t":
                 continue
 
-            # Avoid duplicate edges.
+            #avoid duplicate edges
             if (u, v) in edge_pairs:
                 continue
 
-            # Generate an edge with probability p.
+            #generate an edge with probability p
             if topology_rng.random() < p:
                 edge_pairs.add((u, v))
 
-    # Assign capacities to the generated edges.
+    #assign capacities to generated edges
     edges = {}
 
     for u, v in sorted(edge_pairs):
@@ -98,12 +98,18 @@ def generate_random_graph(
 
 
 def save_graph(edges, filename, graph_type="Random"):
-    """Save a graph in the appropriate graph type directory."""
-
+    """Save a graph as a directed edge-list text file.
+    Args:
+        edges: Dictionary mapping (u, v) pairs to capacities.
+        filename: Name of the output text file.
+        graph_type: Output subdirectory identifying the graph family.
+    Returns:
+        Path to the saved graph file.
+    Each output line contains a starting vertex, destination
+    vertex, and integer edge capacity.
+    """
     directory = OUTPUT_DIR / graph_type
-
     directory.mkdir(parents=True, exist_ok=True)
-
     filepath = directory / filename
 
     with filepath.open("w", encoding="utf-8") as file:
@@ -117,26 +123,20 @@ def generate_and_save_random_graph(
 ):
     """Generate, save, and display information about a random graph."""
 
-    # Generate the directed flow network.
-    edges = generate_random_graph(
-        n,
-        p,
-        min_capacity,
-        max_capacity,
-        seed
-    )
+    #generate directed flow network
+    edges = generate_random_graph( n, p, min_capacity, max_capacity,seed )
 
-    # Construct a filename describing the graph parameters.
+    #construct  filename describing graph parameters
     filename = (
         f"random_n{n}_p{p}_"
         f"c{min_capacity}-{max_capacity}_"
         f"seed{seed}.txt"
     )
 
-    # Save the graph to the output directory.
+    #save  graph to output directory
     save_graph(edges, filename)
 
-    # Display the generated graph information.
+    #display generated graph information
     print(
         f"{filename}: "
         f"{n} vertices, {len(edges)} edges"
@@ -164,57 +164,43 @@ def generate_mesh_graph(
 
     edges = {}
 
-    # Generate the internal mesh edges.
+    #generate internal mesh edges
     for row in range(rows):
         for col in range(cols):
 
             u = f"v{row}_{col}"
 
-            # Connect to the right neighbor.
+            #connect to right neighbor
             if col < cols - 1:
 
                 v = f"v{row}_{col + 1}"
+                edges[(u, v)] = rng.randint(min_capacity, max_capacity)
 
-                edges[(u, v)] = rng.randint(
-                    min_capacity, max_capacity
-                )
-
-            # Connect to the bottom neighbor.
+            #connect to bottom neighbor
             if row < rows - 1:
 
                 v = f"v{row + 1}_{col}"
+                edges[(u, v)] = rng.randint(min_capacity, max_capacity)
 
-                edges[(u, v)] = rng.randint(
-                    min_capacity, max_capacity
-                )
-
-    # Connect the source to every left boundary vertex.
+    #connect source to every left boundary vertex
     for row in range(rows):
 
         v = f"v{row}_0"
+        edges[("s", v)] = rng.randint(min_capacity, max_capacity)
 
-        edges[("s", v)] = rng.randint(
-            min_capacity, max_capacity
-        )
-
-    # Connect every right boundary vertex to the sink.
+    #connect every right boundary vertex to sink
     for row in range(rows):
 
         u = f"v{row}_{cols - 1}"
-
-        edges[(u, "t")] = rng.randint(
-            min_capacity, max_capacity
-        )
+        edges[(u, "t")] = rng.randint(min_capacity, max_capacity)
 
     return edges    
-
 
 def generate_mesh_experiment():
     """Generate mesh graphs with varying grid dimensions."""
 
     dimensions = [(5, 5), (10, 10), (20, 20)]
     seeds = [42, 43, 44]
-
     min_capacity = 1
     max_capacity = 100
 
@@ -226,13 +212,7 @@ def generate_mesh_experiment():
     for seed in seeds:
         for rows, cols in dimensions:
 
-            edges = generate_mesh_graph(
-                rows,
-                cols,
-                min_capacity,
-                max_capacity,
-                seed
-            )
+            edges = generate_mesh_graph(rows,cols,min_capacity,max_capacity,seed)
 
             filename = (
                 f"mesh_{rows}x{cols}_"
@@ -242,7 +222,7 @@ def generate_mesh_experiment():
 
             save_graph(edges, filename, "Mesh")
 
-            # Include the separate source and sink.
+            #include separate source and sink
             n = rows * cols + 2
 
             print(
@@ -275,11 +255,11 @@ def generate_bipartite_graph(
     if not 1 <= min_capacity <= max_capacity:
         raise ValueError("Invalid capacity range.")
 
-    # Separate topology and capacity random generators.
+    #separate topology and capacity random generators
     topology_rng = random.Random(seed)
     capacity_rng = random.Random(seed + 1)
 
-    # Create the two disjoint vertex partitions.
+    #create two disjoint vertex partitions
     left_vertices = [
         f"L{i}" for i in range(1, left_size + 1)
     ]
@@ -290,20 +270,20 @@ def generate_bipartite_graph(
 
     edge_pairs = set()
 
-    # Connect the source to every left vertex.
+    #connect source to every left vertex
     for u in left_vertices:
         edge_pairs.add(("s", u))
 
-    # Connect every right vertex to the sink.
+    #connect every right vertex to sink
     for v in right_vertices:
         edge_pairs.add((v, "t"))
 
-    # Guarantee at least one source-to-sink path.
+    #guarantee at least one source to sink path
     edge_pairs.add(
         (left_vertices[0], right_vertices[0])
     )
 
-    # Generate edges between the two partitions.
+    #generate edges between two partitions
     for u in left_vertices:
         for v in right_vertices:
 
@@ -313,7 +293,7 @@ def generate_bipartite_graph(
             if topology_rng.random() < p:
                 edge_pairs.add((u, v))
 
-    # Assign capacities to all directed edges.
+    #assign capacities to all directed edges
     edges = {}
 
     for u, v in sorted(edge_pairs):
@@ -358,7 +338,7 @@ def generate_bipartite_experiment():
 
             save_graph(edges, filename, "Bipartite")
 
-            # Include both partitions, source, and sink.
+            #include both partitions, source, and sink
             n = left_size + right_size + 2
 
             print(
@@ -371,26 +351,35 @@ def generate_bipartite_experiment():
     return count
 
 def main():
-    """Generate random graphs for three controlled experiments."""
+    """Generate input graphs for five controlled experiments.
 
-    # Experimental parameters.
+    Experiments:
+        A. Vary the number of vertices.
+        B. Vary the optional edge probability.
+        C. Vary the maximum allowed edge capacity.
+        D. Vary mesh dimensions.
+        E. Vary bipartite partition sizes.
+
+    Generates 48 distinct graph files using the configured
+    parameters and random seeds.
+    """
+
+    #experimental parameters
     sizes = [10, 50, 100, 250]
     densities = [0.05, 0.10, 0.25, 0.50]
     capacities = [10, 100, 1000, 10000]
     seeds = [42, 43, 44]
 
-    # Default parameters used when a variable is held constant.
+    #default parameters used when variable is held constant
     default_n = 100
     default_p = 0.10
     min_capacity = 1
     default_max_capacity = 100
 
-    # Track generated configurations to avoid duplicate graphs.
+    #track generated configurations to avoid duplicate graphs
     generated = set()
 
-    # ---------------------------------------------------------
-    # Experiment A: Vary the number of vertices.
-    # ---------------------------------------------------------
+    # Experiment A: Vary the number of vertices
 
     print("\nExperiment A: Varying graph size")
     print("-" * 70)
@@ -414,9 +403,7 @@ def main():
 
                 generated.add(configuration)
 
-    # ---------------------------------------------------------
-    # Experiment B: Vary the edge probability.
-    # ---------------------------------------------------------
+    # Experiment B: Vary the edge probability
 
     print("\nExperiment B: Varying graph density")
     print("-" * 70)
@@ -440,9 +427,7 @@ def main():
 
                 generated.add(configuration)
 
-    # ---------------------------------------------------------
-    # Experiment C: Vary the maximum edge capacity.
-    # ---------------------------------------------------------
+    # Experiment C: Vary the maximum edge capacity
 
     print("\nExperiment C: Varying edge capacities")
     print("-" * 70)
@@ -466,20 +451,20 @@ def main():
 
                 generated.add(configuration)
 
-       # Experiment D: Generate mesh graphs.
+       # Experiment D: Generate mesh graphs
     mesh_count = generate_mesh_experiment()
 
-    # Experiment E: Generate bipartite graphs.
+    # Experiment E: Generate bipartite graphs
     bipartite_count = generate_bipartite_experiment()
 
-    # Calculate the total number of generated graphs.
+    #calculate total number of generated graphs
     total_count = (
         len(generated)
         + mesh_count
         + bipartite_count
     )
 
-    # Display the overall generation summary.
+    #display overall generation summary
     print("\n" + "-" * 70)
     print("Graph generation completed.")
     print(f"Random graphs generated: {len(generated)}")

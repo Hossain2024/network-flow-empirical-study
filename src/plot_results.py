@@ -1,6 +1,23 @@
 """Generate figures for the TCSS 543A maximum-flow empirical study.
 
-Team Flow State.
+Team Flowstate.
+
+Input:
+    results/benchmark_results.csv
+    results/benchmark_raw_timings.csv
+
+Output:
+    Eight performance comparison figures saved as PNG
+    files in results/figures/.
+    Grouped experimental statistics saved in
+    results/experiment_summary.csv.
+
+The script compares algorithm performance across graph
+size, optional edge probability, capacity limits, mesh
+dimensions, and bipartite partition sizes.
+
+Additional figures visualize algorithm speedup, runtime
+distributions, and Preflow-Push sensitivity to graph instances.
 
 Run from the project root:
     python src/plot_results.py
@@ -12,6 +29,7 @@ import pandas as pd
 import numpy as np
 import matplotlib
 
+#use a non interactive backend so figures can be saved without requiring a graphical display
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
@@ -82,6 +100,10 @@ def save_figure(fig, filename):
     print(f"Saved {filename}")
 
 
+#aggregate  mean runtime of each graph instance.
+#the resulting mean and standard deviation describe
+#performance variation across the three graph seeds, 
+#rather than variation across repeated executions of single graph
 def plot_experiment(
     data,
     parameter,
@@ -93,7 +115,7 @@ def plot_experiment(
 ):
     """Plot mean runtimes across independent graph instances."""
 
-    # Calculate statistics across the three graph seeds.
+    #calculate statistics across the three graph seeds.
     summary = data.groupby(
         [parameter, "algorithm"]
     )["mean_ms"].agg(
