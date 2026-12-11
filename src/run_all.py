@@ -125,9 +125,11 @@ def box_table(header, rows):
     widths = [max(len(row[i]) for row in cells) for i in range(len(header))]
 
     def line(left, middle, right):
+        """Return one horizontal border line of the table using the given corner/joint characters."""
         return left + middle.join("─" * (w + 2) for w in widths) + right
 
     def text_row(row):
+        """Return one table row with each value left-aligned and padded to its column width."""
         return "│" + "│".join(f" {value:<{w}} " for value, w in zip(row, widths)) + "│"
 
     out = [line("┌", "┬", "┐"), text_row(cells[0])]
