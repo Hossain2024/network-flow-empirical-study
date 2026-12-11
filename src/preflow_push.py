@@ -38,7 +38,8 @@ def build_residual_graph(graph):
             residual[head].setdefault(tail, 0)
     return residual
 
- """Compute the maximum ``s``-to-``t`` flow using FIFO preflow-push.
+def preflow_push(graph, s="s", t="t", return_residual=False):
+    """Compute the maximum ``s``-to-``t`` flow using FIFO preflow-push.
 
     Args:
         graph: Capacity adjacency map, ``graph[u][v] = capacity``.
@@ -49,8 +50,6 @@ def build_residual_graph(graph):
     Returns:
         The maximum flow value, or ``(value, residual)`` when requested.
     """
-def preflow_push(graph, s="s", t="t", return_residual=False):
- 
     if s == t:
         raise ValueError("source and sink must be different vertices")
 
